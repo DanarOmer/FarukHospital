@@ -269,9 +269,8 @@ function init3DTilt() {
 /* ==========================================================================
    Counter Numbers Animation
    ========================================================================== */
-function toKurdishDigits(num) {
-    const kurdishDigits = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
-    return String(num).replace(/[0-9]/g, d => kurdishDigits[d]);
+function toEnglishDigits(num) {
+    return String(num);
 }
 
 function initCounterAnimation() {
@@ -298,11 +297,13 @@ function initCounterAnimation() {
                         const current = Math.floor(startVal + (target - startVal) * easeOut);
 
                         if (target === 2023) {
-                            counter.textContent = toKurdishDigits(current);
-                        } else if (target === 6) {
-                            counter.textContent = `+${toKurdishDigits(current)}`;
+                            counter.textContent = current;
+                        } else if (target === 6 || target === 5) {
+                            counter.textContent = `+${current}`;
                         } else if (target === 100) {
-                            counter.textContent = `%${toKurdishDigits(current)}`;
+                            counter.textContent = `%${current}`;
+                        } else {
+                            counter.textContent = current;
                         }
 
                         if (progress < 1) {
